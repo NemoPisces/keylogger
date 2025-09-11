@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Phaser Game</title>
+  <style>body { margin:0; } canvas { display:block; }</style>
+  <!-- Phaser CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.min.js"></script>
+</head>
+<body>
+  <script>
+    const config = {
+      type: Phaser.AUTO,
+      width: 800,
+      height: 600,
+      physics: { default: 'arcade' },
+      scene: {
+        preload: function() {
+          this.load.image('logo', 'assets/sprite.png');
+        },
+        create: function() {
+          const logo = this.add.image(400, 300, 'logo');
+          logo.setInteractive();
+          this.input.on('pointerdown', () => {
+            logo.x = Phaser.Math.Between(50, 750);
+            logo.y = Phaser.Math.Between(50, 550);
+          });
+        }
+      }
+    };
+    const game = new Phaser.Game(config);
+  </script>
+</body>
+</html>
